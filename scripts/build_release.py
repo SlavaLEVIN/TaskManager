@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "TaskManager.exe",
     "Создать базу.exe",
-    "Обновить базу.exe",
     "Инструкция.txt",
 )
 

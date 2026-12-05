@@ -222,9 +222,6 @@ class TaskService:
         name = required_text(name, "Название категории")
         with self.database.transaction() as cursor:
             current_user(cursor, session, admin=True)
-            cursor.execute("SELECT has_table_privilege(current_user, 'categories', 'INSERT') AND has_table_privilege(current_user, 'categories', 'UPDATE') AS allowed")
-            if not cursor.fetchone()["allowed"]:
-                raise AppError("Для управления категориями администратору базы нужно один раз запустить «Обновить базу.exe» из архива программы. Задачи и пользователи сохранятся.")
             cursor.execute("SELECT pg_advisory_xact_lock(%s)", (USER_LOCK + 1,))
             cursor.execute("SELECT id FROM categories WHERE lower(name)=lower(%s)", (name,))
             duplicate = cursor.fetchone()
@@ -242,9 +239,6 @@ class TaskService:
     def delete_category(self, session: Session, category_id: int) -> None:
         with self.database.transaction() as cursor:
             current_user(cursor, session, admin=True)
-            cursor.execute("SELECT has_table_privilege(current_user, 'categories', 'DELETE') AS allowed")
-            if not cursor.fetchone()["allowed"]:
-                raise AppError("Для удаления категорий один раз запустите «Обновить базу.exe» на сервере базы данных.")
             cursor.execute("SELECT id FROM categories WHERE id=%s FOR UPDATE", (category_id,))
             if cursor.fetchone() is None:
                 raise AppError("Категория больше не существует. Обновите список.")

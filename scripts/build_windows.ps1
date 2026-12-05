@@ -7,8 +7,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Install Python 3.13 x64 from python.org, inclu
 if ($LASTEXITCODE -ne 0) { throw 'Failed to create the build environment.' }
 & .\.venv\Scripts\python.exe -m pip install -r packaging\requirements.txt
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
-foreach ($spec in @('task_manager', 'setup_database', 'update_database')) {
+foreach ($spec in @('task_manager', 'setup_database')) {
     & .\.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm "packaging\$spec.spec"
     if ($LASTEXITCODE -ne 0) { throw "EXE build failed: $spec" }
 }
-Write-Host 'Готово: TaskManager.exe, Создать базу.exe, Обновить базу.exe.'
+Write-Host 'Готово: TaskManager.exe, Создать базу.exe.'
