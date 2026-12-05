@@ -21,7 +21,7 @@ jobs:
       - run: python -m pip install -r packaging/requirements.txt
       - run: python -m PyInstaller --clean --noconfirm packaging/task_manager.spec
       - run: python -m PyInstaller --clean --noconfirm packaging/setup_database.spec
-      - run: python scripts/build_release.py
+      - run: python -X utf8 scripts/build_release.py
       - name: Опубликовать архив
         env:
           GH_TOKEN: ${{ github.token }}
