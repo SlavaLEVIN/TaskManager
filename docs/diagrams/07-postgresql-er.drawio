@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron">
+  <diagram name="ER-диаграмма PostgreSQL" id="taskmanager-er">
+    <mxGraphModel grid="1" gridSize="10" page="0" background="#ffffff" connect="1" fold="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users-label" value="users" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="57" width="230" height="30" />
+        </mxCell>
+        <mxCell id="users" value="PK   id" style="swimlane;html=0;startSize=39;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=18;fontColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="20" y="90" width="230" height="140" />
+        </mxCell>
+        <mxCell id="users-0" value="login" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="2" y="39" width="226" height="31" />
+        </mxCell>
+        <mxCell id="users-1" value="password_hash" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="2" y="70" width="226" height="31" />
+        </mxCell>
+        <mxCell id="users-2" value="role" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="users">
+          <mxGeometry as="geometry" x="2" y="101" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-label" value="tasks" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="12" width="230" height="30" />
+        </mxCell>
+        <mxCell id="tasks" value="PK   id" style="swimlane;html=0;startSize=39;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=18;fontColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="350" y="45" width="230" height="264" />
+        </mxCell>
+        <mxCell id="tasks-0" value="title" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="39" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-1" value="description" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="70" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-2" value="FK   assignee_id" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="101" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-3" value="FK   category_id" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="132" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-4" value="due_date" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="163" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-5" value="priority" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="194" width="226" height="31" />
+        </mxCell>
+        <mxCell id="tasks-6" value="status" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="tasks">
+          <mxGeometry as="geometry" x="2" y="225" width="226" height="31" />
+        </mxCell>
+        <mxCell id="categories-label" value="categories" style="text;html=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="110" width="230" height="30" />
+        </mxCell>
+        <mxCell id="categories" value="PK   id" style="swimlane;html=0;startSize=39;horizontal=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=18;fontColor=#000000;align=center;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="143" width="230" height="78" />
+        </mxCell>
+        <mxCell id="categories-0" value="name" style="text;html=0;align=left;verticalAlign=middle;spacingLeft=8;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="categories">
+          <mxGeometry as="geometry" x="2" y="39" width="226" height="31" />
+        </mxCell>
+        <mxCell id="assigned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1;exitY=0.14285714285714285;entryX=0;entryY=0.4412878787878788;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="users" target="tasks">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="classified" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#000000;strokeWidth=1.6;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0;exitY=0.2564102564102564;entryX=1;entryY=0.5587121212121212;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="categories" target="tasks">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
